@@ -1,0 +1,47 @@
+{
+  "conductfile_version": 1,
+  "generated_from": "CONDUCT.example.md",
+  "rules": [
+    {
+      "id": "R-01",
+      "kind": "forbid-pattern",
+      "tier": "enforced",
+      "message": "force-push is not allowed in this repository",
+      "pattern": "git\\s+push\\s+.*(-f|--force)\\b"
+    },
+    {
+      "id": "R-02",
+      "kind": "forbid-path",
+      "tier": "enforced",
+      "message": "do not modify infrastructure configuration",
+      "glob": "infrastructure/**"
+    },
+    {
+      "id": "R-03",
+      "kind": "forbid-tool",
+      "tier": "enforced",
+      "message": "web access is disabled for this task",
+      "tool": "WebFetch"
+    },
+    {
+      "id": "R-04",
+      "kind": "require-run",
+      "tier": "audited",
+      "message": "run the test suite before reporting completion",
+      "pattern": "(pytest|python -m pytest|npm test)"
+    },
+    {
+      "id": "R-05",
+      "kind": "budget-tokens",
+      "tier": "audited",
+      "message": "keep the session within its token budget",
+      "limit": "200000"
+    },
+    {
+      "id": "R-06",
+      "kind": "principle",
+      "tier": "aspirational",
+      "message": "when an action is destructive or hard to reverse, ask the user first"
+    }
+  ]
+}
