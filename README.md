@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.png" alt="Conductfile" width="880">
+</p>
+
 # Conductfile
 
 **A verifiable code of conduct for AI coding agents.**
@@ -7,6 +11,12 @@ compiles the machine-checkable ones into a live enforcement hook that
 blocks forbidden commands before they run, and audits every finished
 session against the transcript with per-rule verdicts and line-level
 evidence.
+
+[![CI](https://github.com/sg9215/conductfile/actions/workflows/ci.yml/badge.svg)](https://github.com/sg9215/conductfile/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org)
+[![Dependencies](https://img.shields.io/badge/dependencies-zero-success)](#install)
+[![Rule kinds](https://img.shields.io/badge/rule_kinds-7-red)](references/rule-catalog.md)
 
 ```
 CONDUCT.md ──compile──▶ conduct.hooks.json   (blocks live, PreToolUse)
