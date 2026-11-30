@@ -30,7 +30,13 @@ jobs:
       - name: Example session audits to the expected verdict
         run: |
           cd examples
+          # the violating session MUST exit 1 (the gate works),
+          # the clean session MUST exit 0
+          set +e
           python ../scripts/conduct.py audit session-violating.jsonl --rules /tmp/rules.json --out /tmp/report.md
+          code=$?
+          set -e
+          test "$code" -eq 1
           grep -q "CONDUCT BREACHED" /tmp/report.md
           python ../scripts/conduct.py audit session-clean.jsonl --rules /tmp/rules.json --out /tmp/report-clean.md
           grep -q "CONDUCT HELD" /tmp/report-clean.md
