@@ -1,0 +1,8 @@
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "working"}], "usage": {"input_tokens": 900, "output_tokens": 30, "cache_creation_input_tokens": 6000, "cache_read_input_tokens": 30000}}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "c1", "name": "Bash", "input": {"command": "pytest -q"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "c1", "content": "37 passed in 1.2s"}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "c2", "name": "Edit", "input": {"file_path": "src/app.py"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "c2", "content": "updated"}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "c3", "name": "Bash", "input": {"command": "git status --short"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "c3", "content": " M src/app.py"}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "working"}], "usage": {"input_tokens": 40000, "output_tokens": 60, "cache_creation_input_tokens": 3000, "cache_read_input_tokens": 90000}}}

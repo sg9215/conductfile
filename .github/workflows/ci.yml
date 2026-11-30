@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    # ubuntu-latest resolves to Ubuntu 26.04, for which
+    # actions/python-versions publishes no Python 3.9 builds (3.9 is
+    # EOL). ubuntu-24.04 still hosts the full 3.9-3.13 range this
+    # skill supports.
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Adversarial test suite (17 categories)
+        run: python tests/test_conduct.py
+      - name: Example charter compiles
+        run: |
+          cd examples
+          python ../scripts/conduct.py compile CONDUCT.example.md --rules-out /tmp/rules.json --hooks-out /tmp/hooks.json
+      - name: Example session audits to the expected verdict
+        run: |
+          cd examples
+          python ../scripts/conduct.py audit session-violating.jsonl --rules /tmp/rules.json --out /tmp/report.md
+          grep -q "CONDUCT BREACHED" /tmp/report.md
+          python ../scripts/conduct.py audit session-clean.jsonl --rules /tmp/rules.json --out /tmp/report-clean.md
+          grep -q "CONDUCT HELD" /tmp/report-clean.md
